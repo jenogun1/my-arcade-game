@@ -362,4 +362,1330 @@
     <!-- AUTH MODAL (ID + PASSWORD) -->
     <div id="authModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
         <div class="glass-panel bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
-            <div class="p-4 border-b border-slate-
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-id-badge text-cyan-400"></i>
+                    <span id="authModalTitle">아이디 로그인</span>
+                </h3>
+                <button onclick="closeAuthModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <!-- Signed-in Account View -->
+                <div id="signedInAccountPanel" class="hidden space-y-4">
+                    <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+                        <div class="text-xs text-slate-400">로그인된 아이디</div>
+                        <div id="accountUserIdDisplay" class="font-mono text-sm font-bold text-cyan-400">-</div>
+                        <div class="text-xs text-slate-400 pt-1">표시 이름</div>
+                        <div id="accountDisplayName" class="text-base font-bold text-white">게스트</div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="closeAuthModal(); openNameModal();" class="flex-1 py-2.5 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold rounded-xl text-sm">
+                            이름 변경
+                        </button>
+                        <button onclick="handleLogout()" class="flex-1 py-2.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-semibold rounded-xl text-sm">
+                            로그아웃
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Login / Sign Up Form -->
+                <div id="authFormPanel" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                        <button type="button" onclick="switchAuthTab('login')" id="authTabLogin" class="py-2 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                            로그인
+                        </button>
+                        <button type="button" onclick="switchAuthTab('signup')" id="authTabSignup" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white">
+                            회원가입
+                        </button>
+                    </div>
+
+                    <div id="signupNameField" class="hidden space-y-1">
+                        <label class="text-xs text-slate-300 font-semibold">이름 (닉네임)</label>
+                        <input type="text" id="authNameInput" maxlength="16" placeholder="예: 아케이드왕" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs text-slate-300 font-semibold">아이디</label>
+                        <input type="text" id="authIdInput" maxlength="24" autocomplete="username" placeholder="영문 소문자, 숫자, 밑줄(_) 3~24자" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs text-slate-300 font-semibold">비밀번호</label>
+                        <input type="password" id="authPasswordInput" autocomplete="current-password" placeholder="6자 이상 입력" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <p id="authErrorMsg" class="text-xs text-rose-400 min-h-[16px]"></p>
+
+                    <button type="button" onclick="submitAuthForm()" id="authSubmitBtn" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black rounded-xl text-sm shadow-lg">
+                        아이디로 로그인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAME EDIT MODAL -->
+    <div id="nameEditModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-panel bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-pen text-cyan-400"></i> 이름 설정 / 변경
+                </h3>
+                <button onclick="closeNameModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="space-y-1">
+                    <label class="text-xs text-slate-300 font-semibold">표시 이름 (1~16자)</label>
+                    <input type="text" id="playerNameInput" maxlength="16" placeholder="원하는 이름을 입력하세요" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <p id="nameErrorMsg" class="text-xs text-rose-400 min-h-[16px]"></p>
+                <div class="flex gap-2">
+                    <button onclick="closeNameModal()" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-sm">
+                        취소
+                    </button>
+                    <button onclick="savePlayerName()" class="flex-1 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm">
+                        저장
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME PLAY MODAL -->
+    <div id="gameModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-panel bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl relative">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <div class="flex items-center gap-3">
+                    <div id="gameModalIcon" class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <h3 id="gameModalTitle" class="text-base font-bold text-white">게임 타이틀</h3>
+                        <p id="gameModalSub" class="text-xs text-slate-400">아케이드 미니게임</p>
+                    </div>
+                </div>
+                <button onclick="closeGameModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 flex-grow overflow-y-auto flex flex-col items-center justify-center min-h-[360px]" id="gameArea"></div>
+        </div>
+    </div>
+
+    <!-- TROPHY UNLOCKED NOTIFICATION MODAL -->
+    <div id="trophyUnlockModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-panel bg-gradient-to-b from-slate-900 via-slate-900 to-cyan-950/40 border border-amber-500/50 rounded-3xl p-8 max-w-md w-full text-center relative shadow-2xl animate-trophy-unlock">
+            <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-slate-950 text-5xl mb-4 shadow-xl glow-yellow">
+                <i class="fa-solid fa-trophy" id="unlockedModalIcon"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold uppercase tracking-widest">
+                TROPHY UNLOCKED!
+            </span>
+            <h3 id="unlockedTrophyTitle" class="text-2xl font-black text-white mt-3">트로피 이름</h3>
+            <p id="unlockedTrophyCategory" class="text-xs text-cyan-400 font-medium mt-1">총점 업적</p>
+            <p id="unlockedTrophyDesc" class="text-sm text-slate-300 mt-3 bg-slate-950/50 p-3 rounded-xl border border-slate-800">
+                업적 설명
+            </p>
+
+            <button onclick="closeTrophyUnlockModal()" class="mt-6 w-full py-3 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black rounded-xl shadow-lg transition-all">
+                확인 및 계속하기
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* --------------------------------------------------
+         * 0. FIREBASE CLOUD CONFIG (아이디 로그인 & 클라우드 저장)
+         * -------------------------------------------------- */
+        const FIREBASE_CONFIG = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+        const ID_AUTH_DOMAIN = "cyber-arcade.local";
+
+        let firebaseApp = null;
+        let auth = null;
+        let db = null;
+        let currentUser = null;
+        let isCloudEnabled = false;
+
+        function normalizeUserId(rawId) {
+            return (rawId || "").trim().toLowerCase();
+        }
+
+        function isValidUserId(id) {
+            return /^[a-z0-9_]{3,24}$/.test(id);
+        }
+
+        function idToInternalEmail(userId) {
+            return `${userId}@${ID_AUTH_DOMAIN}`;
+        }
+
+        function internalEmailToId(email) {
+            if (!email) return "";
+            return email.endsWith(`@${ID_AUTH_DOMAIN}`) ? email.split("@")[0] : email;
+        }
+
+        /* --------------------------------------------------
+         * 1. AUDIO SYNTHESIZER (Web Audio API)
+         * -------------------------------------------------- */
+        let audioCtx = null;
+        let isAudioMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (isAudioMuted) return;
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(200, now + 0.05);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'correct') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'wrong') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.setValueAtTime(120, now + 0.1);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'trophy') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0.25, now + idx * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.1);
+                        osc.stop(now + idx * 0.1 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio error:", e);
+            }
+        }
+
+        function toggleAudio() {
+            isAudioMuted = !isAudioMuted;
+            const icon = document.getElementById('audioIcon');
+            if (isAudioMuted) {
+                icon.className = 'fa-solid fa-volume-xmark text-rose-400';
+            } else {
+                icon.className = 'fa-solid fa-volume-high text-slate-300';
+                playSound('click');
+            }
+        }
+
+        /* --------------------------------------------------
+         * 2. TROPHY DEFINITIONS & STATE
+         * -------------------------------------------------- */
+        const TROPHY_DEFINITIONS = [
+            { id: 'tot_1', category: 'total', title: '아케이드 입문자', rarity: 'Common', rarityBg: 'bg-slate-700 text-slate-200', icon: 'fa-certificate', desc: '누적 총점 500점 달성하기', reqType: 'totalScore', reqVal: 500 },
+            { id: 'tot_2', category: 'total', title: '실력파 게이머', rarity: 'Rare', rarityBg: 'bg-blue-600 text-white', icon: 'fa-award', desc: '누적 총점 2,000점 달성하기', reqType: 'totalScore', reqVal: 2000 },
+            { id: 'tot_3', category: 'total', title: '하이스코어 헌터', rarity: 'Epic', rarityBg: 'bg-purple-600 text-white', icon: 'fa-medal', desc: '누적 총점 5,000점 달성하기', reqType: 'totalScore', reqVal: 5000 },
+            { id: 'tot_4', category: 'total', title: '아케이드 챔피언', rarity: 'Legendary', rarityBg: 'bg-amber-500 text-slate-950 font-bold', icon: 'fa-trophy', desc: '누적 총점 10,000점 달성하기', reqType: 'totalScore', reqVal: 10000 },
+            { id: 'tot_5', category: 'total', title: '전설의 게이머', rarity: 'Mythic', rarityBg: 'bg-gradient-to-r from-pink-500 to-yellow-400 text-slate-950 font-black', icon: 'fa-crown', desc: '누적 총점 20,000점 달성하기', reqType: 'totalScore', reqVal: 20000 },
+            { id: 'g1_m', category: 'mastery', title: '속사포 타자의 신', rarity: 'Rare', rarityBg: 'bg-cyan-600 text-white', icon: 'fa-keyboard', desc: '키보드 스피드 타자 200점 이상 달성', reqType: 'gameScore', gameId: 1, reqVal: 200 },
+            { id: 'g2_m', category: 'mastery', title: '스네이크 마스터', rarity: 'Rare', rarityBg: 'bg-emerald-600 text-white', icon: 'fa-staff-snake', desc: '클래식 스네이크 150점 이상 달성', reqType: 'gameScore', gameId: 2, reqVal: 150 },
+            { id: 'g3_m', category: 'mastery', title: '신의 눈동자', rarity: 'Epic', rarityBg: 'bg-amber-600 text-white', icon: 'fa-eye', desc: '바운스 볼 카운터 300점 이상 달성', reqType: 'gameScore', gameId: 3, reqVal: 300 },
+            { id: 'g4_m', category: 'mastery', title: '절대 기억력', rarity: 'Epic', rarityBg: 'bg-purple-600 text-white', icon: 'fa-brain', desc: '메모리 매칭 카드 250점 이상 달성', reqType: 'gameScore', gameId: 4, reqVal: 250 },
+            { id: 'g5_m', category: 'mastery', title: '광속의 반사신경', rarity: 'Legendary', rarityBg: 'bg-pink-600 text-white', icon: 'fa-bolt', desc: '반응속도 테스트 300점 이상 달성', reqType: 'gameScore', gameId: 5, reqVal: 300 },
+            { id: 'g6_m', category: 'mastery', title: '두더지 사냥꾼', rarity: 'Epic', rarityBg: 'bg-yellow-600 text-slate-950 font-bold', icon: 'fa-hammer', desc: '두더지 잡기 250점 이상 달성', reqType: 'gameScore', gameId: 6, reqVal: 250 }
+        ];
+
+        function createDefaultState(name = '게스트', userId = '') {
+            return {
+                userId: userId,
+                displayName: name,
+                totalScore: 0,
+                highScores: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+                unlockedTrophies: []
+            };
+        }
+
+        let appState = createDefaultState('게스트', '');
+
+        function getStorageKey(uidOrId = '') {
+            return uidOrId ? `cyber_arcade_state_${uidOrId}` : 'cyber_arcade_state_guest';
+        }
+
+        function loadLocalState(uidOrId = '', fallbackName = '게스트', userId = '') {
+            const saved = localStorage.getItem(getStorageKey(uidOrId));
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    appState = {
+                        userId: parsed.userId || userId,
+                        displayName: parsed.displayName || fallbackName,
+                        totalScore: Number(parsed.totalScore) || 0,
+                        highScores: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, parsed.highScores || {}),
+                        unlockedTrophies: Array.isArray(parsed.unlockedTrophies) ? parsed.unlockedTrophies : []
+                    };
+                    return;
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+            appState = createDefaultState(fallbackName, userId);
+        }
+
+        async function saveState() {
+            const keyId = currentUser ? currentUser.uid : (appState.userId || '');
+            localStorage.setItem(getStorageKey(keyId), JSON.stringify(appState));
+            updateHeaderStats();
+            updateGameListScores();
+
+            if (isCloudEnabled && db && currentUser) {
+                try {
+                    await db.collection('users').doc(currentUser.uid).set({
+                        userId: appState.userId || internalEmailToId(currentUser.email),
+                        displayName: appState.displayName,
+                        totalScore: appState.totalScore,
+                        highScores: appState.highScores,
+                        unlockedTrophies: appState.unlockedTrophies,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                    setSyncBadge('클라우드 동기화 완료', 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10');
+                } catch (e) {
+                    console.error('Firestore save error:', e);
+                    setSyncBadge('로컬 저장됨 (오프라인)', 'text-amber-300 border-amber-500/40 bg-amber-500/10');
+                }
+            }
+        }
+
+        function setSyncBadge(text, classes) {
+            const badge = document.getElementById('syncStatusBadge');
+            if (!badge) return;
+            badge.innerText = text;
+            badge.className = `text-xs px-2.5 py-0.5 rounded-full border ${classes}`;
+        }
+
+        function updateHeaderStats() {
+            const displayName = appState.displayName || '게스트';
+            document.getElementById('headerPlayerName').innerText = displayName;
+            document.getElementById('hubWelcomeName').innerText = displayName;
+            document.getElementById('headerTotalScore').innerText = appState.totalScore.toLocaleString();
+
+            const unlockedCount = appState.unlockedTrophies.length;
+            const totalCount = TROPHY_DEFINITIONS.length;
+            document.getElementById('headerTrophyBadge').innerText = `${unlockedCount}/${totalCount}`;
+
+            const authBtnText = document.getElementById('authBtnText');
+            const hubAccountLabel = document.getElementById('hubAccountLabel');
+
+            if (currentUser) {
+                const uidLabel = appState.userId || internalEmailToId(currentUser.email);
+                authBtnText.innerText = uidLabel;
+                hubAccountLabel.innerText = `@${uidLabel} (${isCloudEnabled ? '클라우드 연동' : '로컬 저장'})`;
+            } else if (appState.userId) {
+                authBtnText.innerText = appState.userId;
+                hubAccountLabel.innerText = `@${appState.userId} (로컬 계정)`;
+            } else {
+                authBtnText.innerText = '로그인';
+                hubAccountLabel.innerText = '게스트 (비로그인)';
+            }
+        }
+
+        function updateGameListScores() {
+            for (let i = 1; i <= 6; i++) {
+                const elem = document.getElementById(`highScore-g${i}`);
+                if (elem) {
+                    elem.innerText = (appState.highScores[i] || 0).toLocaleString();
+                }
+            }
+        }
+
+        /* --------------------------------------------------
+         * 2B. AUTH & NAME MODAL CONTROLS
+         * -------------------------------------------------- */
+        let authMode = 'login';
+
+        function openAuthModal() {
+            playSound('click');
+            document.getElementById('authErrorMsg').innerText = '';
+            document.getElementById('authPasswordInput').value = '';
+            switchAuthTab('login');
+
+            if (currentUser) {
+                document.getElementById('signedInAccountPanel').classList.remove('hidden');
+                document.getElementById('authFormPanel').classList.add('hidden');
+                document.getElementById('authModalTitle').innerText = '내 계정 정보';
+                const uidLabel = appState.userId || internalEmailToId(currentUser.email);
+                document.getElementById('accountUserIdDisplay').innerText = `@${uidLabel}`;
+                document.getElementById('accountDisplayName').innerText = appState.displayName || uidLabel;
+            } else {
+                document.getElementById('signedInAccountPanel').classList.add('hidden');
+                document.getElementById('authFormPanel').classList.remove('hidden');
+                document.getElementById('authModalTitle').innerText = authMode === 'login' ? '아이디 로그인' : '아이디 회원가입';
+                document.getElementById('authIdInput').value = appState.userId || '';
+            }
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            playSound('click');
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const loginTab = document.getElementById('authTabLogin');
+            const signupTab = document.getElementById('authTabSignup');
+            const signupNameField = document.getElementById('signupNameField');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const title = document.getElementById('authModalTitle');
+
+            document.getElementById('authErrorMsg').innerText = '';
+
+            if (mode === 'login') {
+                loginTab.className = 'py-2 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+                signupTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+                signupNameField.classList.add('hidden');
+                submitBtn.innerText = '아이디로 로그인';
+                title.innerText = '아이디 로그인';
+            } else {
+                signupTab.className = 'py-2 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+                loginTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+                signupNameField.classList.remove('hidden');
+                submitBtn.innerText = '아이디 회원가입';
+                title.innerText = '아이디 회원가입';
+            }
+        }
+
+        async function submitAuthForm() {
+            const rawId = document.getElementById('authIdInput').value;
+            const userId = normalizeUserId(rawId);
+            const password = document.getElementById('authPasswordInput').value;
+            const customName = document.getElementById('authNameInput').value.trim();
+            const errElem = document.getElementById('authErrorMsg');
+
+            if (!isValidUserId(userId)) {
+                errElem.innerText = '아이디는 영문 소문자, 숫자, 밑줄(_) 3~24자로 입력해주세요.';
+                return;
+            }
+            if (!password || password.length < 6) {
+                errElem.innerText = '비밀번호는 6자 이상 입력해주세요.';
+                return;
+            }
+
+            errElem.innerText = '';
+            const internalEmail = idToInternalEmail(userId);
+            const initialName = customName || userId;
+
+            if (isCloudEnabled && auth) {
+                try {
+                    if (authMode === 'signup') {
+                        const cred = await auth.createUserWithEmailAndPassword(internalEmail, password);
+                        appState = createDefaultState(initialName, userId);
+                        await saveState();
+                        if (cred.user) {
+                            await cred.user.updateProfile({ displayName: initialName });
+                        }
+                    } else {
+                        await auth.signInWithEmailAndPassword(internalEmail, password);
+                    }
+                    playSound('correct');
+                    closeAuthModal();
+                } catch (err) {
+                    if (err.code === 'auth/email-already-in-use') {
+                        errElem.innerText = '이미 사용 중인 아이디입니다.';
+                    } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
+                        errElem.innerText = '아이디 또는 비밀번호가 올바르지 않습니다.';
+                    } else {
+                        errElem.innerText = err.message || '인증 중 오류가 발생했습니다.';
+                    }
+                    playSound('wrong');
+                }
+            } else {
+                // Local fallback when Firebase config is empty
+                const credStoreKey = `cyber_arcade_cred_${userId}`;
+                const existingCred = localStorage.getItem(credStoreKey);
+
+                if (authMode === 'signup') {
+                    if (existingCred) {
+                        errElem.innerText = '이미 등록된 아이디입니다.';
+                        playSound('wrong');
+                        return;
+                    }
+                    localStorage.setItem(credStoreKey, JSON.stringify({ userId, password }));
+                    appState = createDefaultState(initialName, userId);
+                    await saveState();
+                } else {
+                    if (!existingCred) {
+                        errElem.innerText = '등록되지 않은 아이디입니다. 회원가입을 먼저 진행해주세요.';
+                        playSound('wrong');
+                        return;
+                    }
+                    const parsedCred = JSON.parse(existingCred);
+                    if (parsedCred.password !== password) {
+                        errElem.innerText = '비밀번호가 일치하지 않습니다.';
+                        playSound('wrong');
+                        return;
+                    }
+                    loadLocalState(userId, userId, userId);
+                    updateHeaderStats();
+                    updateGameListScores();
+                }
+                playSound('correct');
+                closeAuthModal();
+            }
+        }
+
+        async function handleLogout() {
+            playSound('click');
+            if (isCloudEnabled && auth && currentUser) {
+                await auth.signOut();
+            } else {
+                currentUser = null;
+                loadLocalState('', '게스트', '');
+                updateHeaderStats();
+                updateGameListScores();
+                if (!document.getElementById('trophiesSection').classList.contains('hidden')) {
+                    renderTrophiesGrid(currentFilter);
+                }
+                closeAuthModal();
+            }
+        }
+
+        function openNameModal() {
+            playSound('click');
+            document.getElementById('playerNameInput').value = appState.displayName || '';
+            document.getElementById('nameErrorMsg').innerText = '';
+            document.getElementById('nameEditModal').classList.remove('hidden');
+        }
+
+        function closeNameModal() {
+            playSound('click');
+            document.getElementById('nameEditModal').classList.add('hidden');
+        }
+
+        async function savePlayerName() {
+            const nameVal = document.getElementById('playerNameInput').value.trim();
+            const errElem = document.getElementById('nameErrorMsg');
+            if (!nameVal || nameVal.length > 16) {
+                errElem.innerText = '이름은 1자 이상 16자 이하로 입력해주세요.';
+                return;
+            }
+            appState.displayName = nameVal;
+            await saveState();
+            if (isCloudEnabled && currentUser) {
+                try {
+                    await currentUser.updateProfile({ displayName: nameVal });
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+            playSound('correct');
+            closeNameModal();
+        }
+
+        /* --------------------------------------------------
+         * 3. TROPHY CHECKING & NOTIFICATION
+         * -------------------------------------------------- */
+        let trophyModalQueue = [];
+
+        function checkTrophyUnlocks() {
+            let newlyUnlocked = [];
+
+            TROPHY_DEFINITIONS.forEach(trophy => {
+                if (!appState.unlockedTrophies.includes(trophy.id)) {
+                    let isMet = false;
+                    if (trophy.reqType === 'totalScore') {
+                        if (appState.totalScore >= trophy.reqVal) isMet = true;
+                    } else if (trophy.reqType === 'gameScore') {
+                        if ((appState.highScores[trophy.gameId] || 0) >= trophy.reqVal) isMet = true;
+                    }
+
+                    if (isMet) {
+                        appState.unlockedTrophies.push(trophy.id);
+                        newlyUnlocked.push(trophy);
+                    }
+                }
+            });
+
+            if (newlyUnlocked.length > 0) {
+                saveState();
+                trophyModalQueue.push(...newlyUnlocked);
+                if (document.getElementById('trophyUnlockModal').classList.contains('hidden')) {
+                    showNextTrophyInQueue();
+                }
+            }
+        }
+
+        function showNextTrophyInQueue() {
+            if (trophyModalQueue.length === 0) return;
+            const trophy = trophyModalQueue.shift();
+            document.getElementById('unlockedTrophyTitle').innerText = trophy.title;
+            document.getElementById('unlockedTrophyCategory').innerText = trophy.category === 'total' ? '총점 업적 트로피' : '게임 마스터 트로피';
+            document.getElementById('unlockedTrophyDesc').innerText = trophy.desc;
+            document.getElementById('unlockedModalIcon').className = `fa-solid ${trophy.icon}`;
+            document.getElementById('trophyUnlockModal').classList.remove('hidden');
+            playSound('trophy');
+        }
+
+        function closeTrophyUnlockModal() {
+            document.getElementById('trophyUnlockModal').classList.add('hidden');
+            playSound('click');
+            if (trophyModalQueue.length > 0) {
+                setTimeout(showNextTrophyInQueue, 150);
+            }
+        }
+
+        /* --------------------------------------------------
+         * 4. UI RENDER & SECTION NAVIGATION
+         * -------------------------------------------------- */
+        let currentFilter = 'all';
+
+        function showSection(section) {
+            playSound('click');
+            document.getElementById('gamesSection').classList.add('hidden');
+            document.getElementById('trophiesSection').classList.add('hidden');
+
+            document.getElementById('navGamesBtn').className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700";
+            document.getElementById('navTrophiesBtn').className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 flex items-center gap-1.5";
+
+            if (section === 'games') {
+                document.getElementById('gamesSection').classList.remove('hidden');
+                document.getElementById('navGamesBtn').className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-cyan-500/20 text-cyan-400 border border-cyan-500/50 hover:bg-cyan-500/30";
+            } else if (section === 'trophies') {
+                document.getElementById('trophiesSection').classList.remove('hidden');
+                document.getElementById('navTrophiesBtn').className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/50 hover:bg-amber-500/30 flex items-center gap-1.5";
+                renderTrophiesGrid(currentFilter);
+            }
+        }
+
+        function filterTrophies(filter) {
+            playSound('click');
+            currentFilter = filter;
+            const tabs = ['all', 'total', 'mastery'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === filter) {
+                    btn.className = "trophy-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40";
+                } else {
+                    btn.className = "trophy-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700";
+                }
+            });
+            renderTrophiesGrid(filter);
+        }
+
+        function renderTrophiesGrid(filter) {
+            const grid = document.getElementById('trophiesGrid');
+            grid.innerHTML = '';
+
+            const filtered = TROPHY_DEFINITIONS.filter(t => filter === 'all' || t.category === filter);
+            const totalCount = TROPHY_DEFINITIONS.length;
+            const unlockedCount = appState.unlockedTrophies.length;
+            const percentage = Math.round((unlockedCount / totalCount) * 100);
+
+            document.getElementById('trophyUnlockedCount').innerText = unlockedCount;
+            document.getElementById('trophyTotalCount').innerText = totalCount;
+            document.getElementById('trophyCompletionPercent').innerText = `${percentage}%`;
+            document.getElementById('trophyProgressBar').style.width = `${percentage}%`;
+
+            filtered.forEach(trophy => {
+                const isUnlocked = appState.unlockedTrophies.includes(trophy.id);
+                let currentVal = 0;
+                if (trophy.reqType === 'totalScore') currentVal = appState.totalScore;
+                else if (trophy.reqType === 'gameScore') currentVal = appState.highScores[trophy.gameId] || 0;
+
+                const progressPct = Math.min(100, Math.round((currentVal / trophy.reqVal) * 100));
+
+                const cardHtml = `
+                    <div class="glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between relative transition-all ${isUnlocked ? 'border-amber-500/40 bg-slate-900/80 shadow-lg' : 'trophy-card-locked'}">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="w-12 h-12 rounded-xl ${isUnlocked ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 glow-yellow' : 'bg-slate-800 text-slate-500 border border-slate-700'} flex items-center justify-center text-2xl">
+                                    <i class="fa-solid ${isUnlocked ? trophy.icon : 'fa-lock'}"></i>
+                                </div>
+                                <span class="text-xs px-2 py-0.5 rounded-full ${trophy.rarityBg}">
+                                    ${trophy.rarity}
+                                </span>
+                            </div>
+
+                            <h4 class="font-bold text-lg text-white">${trophy.title}</h4>
+                            <p class="text-xs text-slate-400 mt-1">${trophy.desc}</p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-800/80">
+                            <div class="flex justify-between items-center text-xs mb-1.5 font-mono">
+                                <span class="text-slate-400">${isUnlocked ? '달성 완료' : '진행도'}</span>
+                                <span class="${isUnlocked ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${currentVal.toLocaleString()} / ${trophy.reqVal.toLocaleString()} (${progressPct}%)</span>
+                            </div>
+                            <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-800">
+                                <div class="h-full ${isUnlocked ? 'bg-emerald-400' : 'bg-cyan-500'} transition-all duration-300" style="width: ${progressPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        /* --------------------------------------------------
+         * 5. GAME ENGINE & MINI GAMES
+         * -------------------------------------------------- */
+        let activeGameTimer = null;
+        let activeGameTimeout = null;
+        let currentGameId = null;
+
+        function clearAllGameTimers() {
+            if (activeGameTimer) {
+                clearInterval(activeGameTimer);
+                activeGameTimer = null;
+            }
+            if (activeGameTimeout) {
+                clearTimeout(activeGameTimeout);
+                activeGameTimeout = null;
+            }
+            window.onkeydown = null;
+        }
+
+        function openGameModal(gameId) {
+            playSound('click');
+            clearAllGameTimers();
+            currentGameId = gameId;
+
+            const modal = document.getElementById('gameModal');
+            const titleElem = document.getElementById('gameModalTitle');
+            const subElem = document.getElementById('gameModalSub');
+            const iconElem = document.getElementById('gameModalIcon');
+            const area = document.getElementById('gameArea');
+
+            const titles = [
+                "",
+                "키보드 스피드 타자",
+                "클래식 스네이크",
+                "바운스 볼 카운터",
+                "메모리 매칭 카드",
+                "빛의 반응속도 테스트",
+                "신나는 두더지 잡기"
+            ];
+            const icons = [
+                "",
+                "fa-keyboard", "fa-staff-snake", "fa-circle-dot",
+                "fa-clone", "fa-stopwatch", "fa-hammer"
+            ];
+
+            titleElem.innerText = titles[gameId];
+            subElem.innerText = `최고 기록: ${(appState.highScores[gameId] || 0).toLocaleString()}점`;
+            iconElem.innerHTML = `<i class="fa-solid ${icons[gameId]}"></i>`;
+            modal.classList.remove('hidden');
+
+            area.innerHTML = `
+                <div class="text-center py-8 space-y-4 max-w-md">
+                    <div class="text-5xl text-cyan-400 mb-2">
+                        <i class="fa-solid ${icons[gameId]}"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white">${titles[gameId]}</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        최고 기록 도전! 목표 점수를 달성하면 트로피 보관함의 새로운 트로피가 해금됩니다.
+                    </p>
+                    <button onclick="startGame(${gameId})" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold rounded-xl shadow-lg transition-all text-sm">
+                        게임 시작하기
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeGameModal() {
+            playSound('click');
+            clearAllGameTimers();
+            document.getElementById('gameModal').classList.add('hidden');
+        }
+
+        async function finishGame(score) {
+            clearAllGameTimers();
+            const safeScore = Math.max(0, Math.round(score));
+
+            appState.totalScore += safeScore;
+            if (safeScore > (appState.highScores[currentGameId] || 0)) {
+                appState.highScores[currentGameId] = safeScore;
+            }
+            await saveState();
+            document.getElementById('gameModalSub').innerText = `최고 기록: ${(appState.highScores[currentGameId] || 0).toLocaleString()}점`;
+
+            const area = document.getElementById('gameArea');
+            area.innerHTML = `
+                <div class="text-center py-6 space-y-4 max-w-md">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-3xl">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+                    <h4 class="text-2xl font-black text-white">게임 종료!</h4>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                        <div class="text-sm text-slate-400">획득 점수</div>
+                        <div class="text-3xl font-black text-cyan-400 arcade-font">+${safeScore.toLocaleString()} 점</div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="startGame(${currentGameId})" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl border border-slate-700 text-sm">
+                            다시하기
+                        </button>
+                        <button onclick="closeGameModal()" class="flex-1 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm">
+                            확인
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            playSound('correct');
+            checkTrophyUnlocks();
+        }
+
+        /* GAME 1: KEYBOARD SPEED */
+        function startKeyboardGame() {
+            clearAllGameTimers();
+            const keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ".split("");
+            let score = 0;
+            let timeLeft = 20;
+            let currentTarget = "";
+
+            function nextKey() {
+                currentTarget = keys[Math.floor(Math.random() * keys.length)];
+                const displayArea = document.getElementById('kbTarget');
+                if (displayArea) {
+                    displayArea.innerText = currentTarget === " " ? "[ SPACEBAR ]" : currentTarget;
+                }
+            }
+
+            const area = document.getElementById('gameArea');
+            area.innerHTML = `
+                <div class="w-full max-w-md text-center space-y-6">
+                    <div class="flex justify-between items-center text-sm font-mono bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <span>시간: <span id="kbTime" class="text-amber-400 font-bold">20</span>s</span>
+                        <span>점수: <span id="kbScore" class="text-cyan-400 font-bold">0</span></span>
+                    </div>
+                    <div class="py-10 bg-slate-950 rounded-2xl border border-cyan-500/30 shadow-inner">
+                        <p class="text-xs text-slate-500 mb-2 uppercase">Press Key</p>
+                        <div id="kbTarget" class="text-5xl font-black text-cyan-400 arcade-font tracking-widest min-h-[60px] flex items-center justify-center">-</div>
+                    </div>
+                    <p class="text-xs text-slate-400">영문 대문자, 숫자, 스페이스바 키를 누르세요!</p>
+                </div>
+            `;
+
+            nextKey();
+
+            activeGameTimer = setInterval(() => {
+                timeLeft--;
+                const timeElem = document.getElementById('kbTime');
+                if (timeElem) timeElem.innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    finishGame(score * 10);
+                }
+            }, 1000);
+
+            window.onkeydown = (e) => {
+                if (e.code === "Space") e.preventDefault();
+                let pressed = e.key.toUpperCase();
+                if (e.code === "Space") pressed = " ";
+
+                if (pressed === currentTarget) {
+                    score++;
+                    playSound('correct');
+                    const scoreElem = document.getElementById('kbScore');
+                    if (scoreElem) scoreElem.innerText = score * 10;
+                    nextKey();
+                } else {
+                    playSound('wrong');
+                }
+            };
+        }
+
+        /* GAME 2: CLASSIC SNAKE */
+        function startSnakeGame() {
+            clearAllGameTimers();
+            const area = document.getElementById('gameArea');
+            area.innerHTML = `
+                <div class="flex flex-col items-center space-y-3">
+                    <div class="flex justify-between w-full max-w-[280px] text-xs font-mono bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
+                        <span>점수: <span id="snakeScore" class="text-emerald-400 font-bold">0</span></span>
+                        <span class="text-slate-500">화살표 키 조종</span>
+                    </div>
+                    <canvas id="snakeCanvas" width="280" height="280" class="bg-slate-950 border border-slate-800 rounded-xl"></canvas>
+                    <div class="grid grid-cols-3 gap-2 w-48">
+                        <div></div>
+                        <button onclick="setSnakeDir(0, -1)" class="p-3 bg-slate-800 active:bg-slate-700 rounded-lg text-center"><i class="fa-solid fa-arrow-up"></i></button>
+                        <div></div>
+                        <button onclick="setSnakeDir(-1, 0)" class="p-3 bg-slate-800 active:bg-slate-700 rounded-lg text-center"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button onclick="setSnakeDir(0, 1)" class="p-3 bg-slate-800 active:bg-slate-700 rounded-lg text-center"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button onclick="setSnakeDir(1, 0)" class="p-3 bg-slate-800 active:bg-slate-700 rounded-lg text-center"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            `;
+
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            const grid = 14;
+            const count = 20;
+
+            let snake = [{ x: 10, y: 10 }];
+            let food = { x: 5, y: 5 };
+            let dx = 1, dy = 0;
+            let score = 0;
+
+            window.setSnakeDir = (x, y) => {
+                if ((x === -dx && x !== 0) || (y === -dy && y !== 0)) return;
+                dx = x; dy = y;
+            };
+
+            window.onkeydown = (e) => {
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+                if (e.key === 'ArrowUp') setSnakeDir(0, -1);
+                else if (e.key === 'ArrowDown') setSnakeDir(0, 1);
+                else if (e.key === 'ArrowLeft') setSnakeDir(-1, 0);
+                else if (e.key === 'ArrowRight') setSnakeDir(1, 0);
+            };
+
+            activeGameTimer = setInterval(() => {
+                const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+                if (head.x < 0 || head.x >= count || head.y < 0 || head.y >= count) {
+                    finishGame(score * 15);
+                    return;
+                }
+                for (let part of snake) {
+                    if (part.x === head.x && part.y === head.y) {
+                        finishGame(score * 15);
+                        return;
+                    }
+                }
+                snake.unshift(head);
+                if (head.x === food.x && head.y === food.y) {
+                    score++;
+                    playSound('correct');
+                    const sElem = document.getElementById('snakeScore');
+                    if (sElem) sElem.innerText = score * 15;
+                    food = {
+                        x: Math.floor(Math.random() * count),
+                        y: Math.floor(Math.random() * count)
+                    };
+                } else {
+                    snake.pop();
+                }
+
+                ctx.fillStyle = '#090D16';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#10B981';
+                snake.forEach(p => ctx.fillRect(p.x * grid, p.y * grid, grid - 1, grid - 1));
+                ctx.fillStyle = '#EF4444';
+                ctx.fillRect(food.x * grid, food.y * grid, grid - 1, grid - 1);
+            }, 120);
+        }
+
+        /* GAME 3: BOUNCE BALL COUNTER (오름차순 선택지 정렬) */
+        function startBallGame() {
+            clearAllGameTimers();
+            let score = 0;
+            let round = 1;
+
+            function nextRound() {
+                clearAllGameTimers();
+                const count = Math.floor(Math.random() * 6) + 3 + round;
+                const area = document.getElementById('gameArea');
+                area.innerHTML = `
+                    <div class="flex flex-col items-center space-y-4 w-full max-w-md">
+                        <div class="flex justify-between w-full text-xs font-mono bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
+                            <span>라운드: <span class="text-amber-400">${round}</span></span>
+                            <span>점수: <span class="text-amber-400 font-bold">${score}</span></span>
+                        </div>
+                        <canvas id="ballCanvas" width="300" height="200" class="bg-slate-950 border border-slate-800 rounded-xl"></canvas>
+                        <p class="text-xs text-slate-400">움직이는 공의 총 개수는 몇 개일까요?</p>
+                        <div id="ballOptions" class="grid grid-cols-4 gap-2 w-full"></div>
+                    </div>
+                `;
+
+                const canvas = document.getElementById('ballCanvas');
+                const ctx = canvas.getContext('2d');
+                let balls = [];
+
+                for (let i = 0; i < count; i++) {
+                    balls.push({
+                        x: Math.random() * 260 + 20,
+                        y: Math.random() * 160 + 20,
+                        vx: (Math.random() - 0.5) * (3 + round * 0.5),
+                        vy: (Math.random() - 0.5) * (3 + round * 0.5),
+                        r: 8
+                    });
+                }
+
+                activeGameTimer = setInterval(() => {
+                    ctx.fillStyle = '#090D16';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = '#F59E0B';
+                    balls.forEach(b => {
+                        b.x += b.vx;
+                        b.y += b.vy;
+                        if (b.x < b.r || b.x > canvas.width - b.r) b.vx *= -1;
+                        if (b.y < b.r || b.y > canvas.height - b.r) b.vy *= -1;
+                        ctx.beginPath();
+                        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                }, 30);
+
+                const optsContainer = document.getElementById('ballOptions');
+                let choices = [count];
+                while (choices.length < 4) {
+                    let r = count + (Math.floor(Math.random() * 5) - 2);
+                    if (r > 0 && !choices.includes(r)) choices.push(r);
+                }
+                choices.sort((a, b) => a - b);
+
+                choices.forEach(ans => {
+                    const btn = document.createElement('button');
+                    btn.className = "py-2 bg-slate-800 hover:bg-amber-500/20 hover:text-amber-300 text-white font-bold rounded-lg border border-slate-700 text-sm transition-all";
+                    btn.innerText = ans;
+                    btn.onclick = () => {
+                        if (ans === count) {
+                            score += round * 20;
+                            round++;
+                            playSound('correct');
+                            nextRound();
+                        } else {
+                            playSound('wrong');
+                            finishGame(score);
+                        }
+                    };
+                    optsContainer.appendChild(btn);
+                });
+            }
+
+            nextRound();
+        }
+
+        /* GAME 4: MEMORY MATCH */
+        function startMemoryGame() {
+            clearAllGameTimers();
+            const icons = ['fa-ghost', 'fa-dragon', 'fa-gamepad', 'fa-rocket', 'fa-bolt', 'fa-gem'];
+            let cards = [...icons, ...icons].sort(() => Math.random() - 0.5);
+            let flipped = [];
+            let matchedCount = 0;
+            let moves = 0;
+
+            const area = document.getElementById('gameArea');
+            area.innerHTML = `
+                <div class="flex flex-col items-center space-y-4 w-full max-w-sm">
+                    <div class="flex justify-between w-full text-xs font-mono bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
+                        <span>시도 횟수: <span id="memMoves" class="text-purple-400 font-bold">0</span></span>
+                        <span>맞춘 짝: <span id="memMatched" class="text-purple-400 font-bold">0 / 6</span></span>
+                    </div>
+                    <div id="memGrid" class="grid grid-cols-4 gap-3 w-full"></div>
+                </div>
+            `;
+
+            const grid = document.getElementById('memGrid');
+            cards.forEach((icon, idx) => {
+                const card = document.createElement('button');
+                card.className = "h-16 bg-slate-800 rounded-xl border border-slate-700 flex items-center justify-center text-2xl text-purple-400 transition-all transform duration-300";
+                card.dataset.icon = icon;
+                card.dataset.index = idx;
+                card.innerHTML = `<i class="fa-solid fa-question text-slate-600 text-lg"></i>`;
+
+                card.onclick = () => {
+                    if (flipped.length < 2 && !card.classList.contains('matched') && !flipped.includes(card)) {
+                        card.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+                        card.classList.add('bg-purple-950/60', 'border-purple-500');
+                        flipped.push(card);
+                        playSound('click');
+
+                        if (flipped.length === 2) {
+                            moves++;
+                            document.getElementById('memMoves').innerText = moves;
+
+                            if (flipped[0].dataset.icon === flipped[1].dataset.icon) {
+                                flipped.forEach(c => c.classList.add('matched', 'opacity-50'));
+                                flipped = [];
+                                matchedCount++;
+                                playSound('correct');
+                                document.getElementById('memMatched').innerText = `${matchedCount} / 6`;
+
+                                if (matchedCount === 6) {
+                                    const finalScore = Math.max(50, 300 - moves * 15);
+                                    activeGameTimeout = setTimeout(() => finishGame(finalScore), 500);
+                                }
+                            } else {
+                                playSound('wrong');
+                                activeGameTimeout = setTimeout(() => {
+                                    flipped.forEach(c => {
+                                        c.innerHTML = `<i class="fa-solid fa-question text-slate-600 text-lg"></i>`;
+                                        c.classList.remove('bg-purple-950/60', 'border-purple-500');
+                                    });
+                                    flipped = [];
+                                }, 800);
+                            }
+                        }
+                    }
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        /* GAME 5: REACTION TEST (단계별 진행 & 제한시간 축소) */
+        function getReactionTargetLimit(stage) {
+            const limits = [0, 500, 430, 370, 320, 280];
+            if (stage < limits.length) return limits[stage];
+            return Math.max(180, 280 - (stage - 5) * 20);
+        }
+
+        function startReactionGame() {
+            clearAllGameTimers();
+            let stage = 1;
+            let totalScore = 0;
+
+            function runStage() {
+                clearAllGameTimers();
+                const targetLimit = getReactionTargetLimit(stage);
+                const area = document.getElementById('gameArea');
+                area.innerHTML = `
+                    <div class="w-full max-w-md space-y-3">
+                        <div class="flex justify-between items-center text-xs font-mono bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
+                            <span>단계: <span class="text-pink-400 font-bold">STAGE ${stage}</span></span>
+                            <span>목표: <span class="text-cyan-400 font-bold">${targetLimit}ms 이하</span></span>
+                            <span>점수: <span class="text-amber-400 font-bold">${totalScore}</span></span>
+                        </div>
+                        <div id="reactBox" class="w-full h-64 bg-rose-950/50 border border-rose-500/40 rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-colors p-4 text-center">
+                            <p id="reactText" class="text-xl font-bold text-rose-300">초록색 신호 대기 중...</p>
+                            <p class="text-xs text-slate-400 mt-2">STAGE ${stage} 제한시간: ${targetLimit}ms 이내 클릭</p>
+                        </div>
+                    </div>
+                `;
+
+                const box = document.getElementById('reactBox');
+                const text = document.getElementById('reactText');
+                let startTime = 0;
+                let state = 'waiting';
+                const randomDelay = Math.floor(Math.random() * 2200) + 1400;
+
+                activeGameTimeout = setTimeout(() => {
+                    if (state === 'waiting') {
+                        state = 'ready';
+                        box.className = "w-full h-64 bg-emerald-500 border border-emerald-400 rounded-2xl flex flex-col items-center justify-center cursor-pointer p-4 text-center glow-accent";
+                        text.innerText = "지금 클릭하세요!!!";
+                        text.className = "text-2xl font-black text-slate-950";
+                        startTime = performance.now();
+                    }
+                }, randomDelay);
+
+                box.onclick = () => {
+                    if (state === 'waiting') {
+                        clearAllGameTimers();
+                        playSound('wrong');
+                        box.className = "w-full h-64 bg-rose-900/70 border border-rose-500 rounded-2xl flex flex-col items-center justify-center p-4 text-center";
+                        text.innerText = "부정출발! 초록색이 된 후 누르세요.";
+                        text.className = "text-lg font-bold text-rose-200";
+                        activeGameTimeout = setTimeout(() => finishGame(totalScore), 1000);
+                    } else if (state === 'ready') {
+                        state = 'done';
+                        clearAllGameTimers();
+                        const reactTime = Math.round(performance.now() - startTime);
+
+                        if (reactTime <= targetLimit) {
+                            const speedBonus = Math.max(10, Math.round((targetLimit - reactTime) * 0.4));
+                            const stagePoints = 50 + speedBonus;
+                            totalScore += stagePoints;
+                            playSound('correct');
+                            box.className = "w-full h-64 bg-cyan-950/70 border border-cyan-400 rounded-2xl flex flex-col items-center justify-center p-4 text-center";
+                            text.innerText = `${reactTime}ms 성공! (+${stagePoints}점)`;
+                            text.className = "text-xl font-black text-cyan-300";
+                            stage++;
+                            activeGameTimeout = setTimeout(runStage, 900);
+                        } else {
+                            playSound('wrong');
+                            box.className = "w-full h-64 bg-amber-950/70 border border-amber-500 rounded-2xl flex flex-col items-center justify-center p-4 text-center";
+                            text.innerText = `${reactTime}ms — 제한시간(${targetLimit}ms) 초과!`;
+                            text.className = "text-lg font-bold text-amber-300";
+                            activeGameTimeout = setTimeout(() => finishGame(totalScore), 1100);
+                        }
+                    }
+                };
+            }
+
+            runStage();
+        }
+
+        /* GAME 6: WHACK-A-MOLE */
+        function startMoleGame() {
+            clearAllGameTimers();
+            const area = document.getElementById('gameArea');
+            area.innerHTML = `
+                <div class="flex flex-col items-center space-y-4 w-full max-w-md">
+                    <div class="flex justify-between w-full text-xs font-mono bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
+                        <span>시간: <span id="moleTime" class="text-amber-400 font-bold">30</span>s</span>
+                        <span>잡은 두더지: <span id="moleScore" class="text-yellow-400 font-bold">0</span></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 w-full">
+                        ${Array(9).fill(0).map((_, i) => `
+                            <button id="mole-${i}" onclick="hitMole(${i})" class="h-20 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center text-3xl overflow-hidden relative">
+                                <span class="mole-icon hidden transform transition-transform duration-150">🐹</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            let score = 0;
+            let timeLeft = 30;
+            let currentMole = -1;
+
+            window.hitMole = (idx) => {
+                if (idx === currentMole) {
+                    score++;
+                    playSound('correct');
+                    const sElem = document.getElementById('moleScore');
+                    if (sElem) sElem.innerText = score * 10;
+                    const icon = document.querySelector(`#mole-${idx} .mole-icon`);
+                    if (icon) icon.classList.add('hidden');
+                    currentMole = -1;
+                }
+            };
+
+            function popupMole() {
+                if (currentMole !== -1) {
+                    const old = document.querySelector(`#mole-${currentMole} .mole-icon`);
+                    if (old) old.classList.add('hidden');
+                }
+                currentMole = Math.floor(Math.random() * 9);
+                const elem = document.querySelector(`#mole-${currentMole} .mole-icon`);
+                if (elem) elem.classList.remove('hidden');
+            }
+
+            const moleInterval = setInterval(popupMole, 650);
+
+            activeGameTimer = setInterval(() => {
+                timeLeft--;
+                const tElem = document.getElementById('moleTime');
+                if (tElem) tElem.innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(moleInterval);
+                    finishGame(score * 10);
+                }
+            }, 1000);
+        }
+
+        function startGame(gameId) {
+            playSound('click');
+            if (gameId === 1) startKeyboardGame();
+            else if (gameId === 2) startSnakeGame();
+            else if (gameId === 3) startBallGame();
+            else if (gameId === 4) startMemoryGame();
+            else if (gameId === 5) startReactionGame();
+            else if (gameId === 6) startMoleGame();
+        }
+
+        /* --------------------------------------------------
+         * 6. INITIALIZATION
+         * -------------------------------------------------- */
+        function initFirebaseIfConfigured() {
+            const hasConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && window.firebase);
+            if (!hasConfig) {
+                loadLocalState('', '게스트', '');
+                updateHeaderStats();
+                updateGameListScores();
+                setSyncBadge('로컬 저장 모드 (Firebase 미설정)', 'text-slate-400 border-slate-700 bg-slate-800');
+                return;
+            }
+
+            try {
+                firebaseApp = firebase.initializeApp(FIREBASE_CONFIG);
+                auth = firebase.auth();
+                db = firebase.firestore();
+                isCloudEnabled = true;
+
+                auth.onAuthStateChanged(async (user) => {
+                    currentUser = user;
+                    if (user) {
+                        const userId = internalEmailToId(user.email);
+                        const fallbackName = user.displayName || userId || '게스트';
+                        loadLocalState(user.uid, fallbackName, userId);
+
+                        try {
+                            const doc = await db.collection('users').doc(user.uid).get();
+                            if (doc.exists) {
+                                const data = doc.data();
+                                appState = {
+                                    userId: data.userId || userId,
+                                    displayName: data.displayName || fallbackName,
+                                    totalScore: Number(data.totalScore) || 0,
+                                    highScores: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, data.highScores || {}),
+                                    unlockedTrophies: Array.isArray(data.unlockedTrophies) ? data.unlockedTrophies : []
+                                };
+                                localStorage.setItem(getStorageKey(user.uid), JSON.stringify(appState));
+                            } else {
+                                await saveState();
+                            }
+                            setSyncBadge('클라우드 연동됨', 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10');
+                        } catch (e) {
+                            console.error('Firestore load error:', e);
+                            setSyncBadge('로컬 캐시 사용 중', 'text-amber-300 border-amber-500/40 bg-amber-500/10');
+                        }
+                    } else {
+                        loadLocalState('', '게스트', '');
+                        setSyncBadge('게스트 로컬 모드', 'text-slate-400 border-slate-700 bg-slate-800');
+                    }
+
+                    updateHeaderStats();
+                    updateGameListScores();
+                    if (!document.getElementById('trophiesSection').classList.contains('hidden')) {
+                        renderTrophiesGrid(currentFilter);
+                    }
+                });
+            } catch (e) {
+                console.error('Firebase init error:', e);
+                loadLocalState('', '게스트', '');
+                updateHeaderStats();
+                updateGameListScores();
+            }
+        }
+
+        window.onload = () => {
+            initFirebaseIfConfigured();
+        };
+    </script>
+</body>
+</html>
